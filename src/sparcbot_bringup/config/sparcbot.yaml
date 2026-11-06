@@ -65,9 +65,9 @@ wheel_controller:
     log_file: ''
 
     left:
-      kp: 0.0
-      ki: 0.0
-      kd: 0.0
+      kp: 8.0
+      ki: 7.0
+      kd: 0.01
       feedforward:
         forward_static: 0.0
         forward_velocity_gain: 0.0
@@ -80,9 +80,9 @@ wheel_controller:
         zero_velocity_threshold: 0.0005
 
     right:
-      kp: 0.0
-      ki: 0.0
-      kd: 0.0
+      kp: 5.9
+      ki: 7.0
+      kd: 0.01
       feedforward:
         forward_static: 0.0
         forward_velocity_gain: 0.0
