@@ -25,18 +25,6 @@ sparcbot_driver:
     # encoder motion" both mean robot-forward wheel motion.
     left_motor:
       name: left
-      gpio_dir: 23
-      gpio_ps: 24
-      gpio_enc_a: 17
-      gpio_enc_b: 27
-      pwm_chip: 0
-      pwm_channel: 0
-      pwm_frequency_hz: 20000
-      motor_sign: 1
-      encoder_sign: -1
-
-    right_motor:
-      name: right
       gpio_dir: 22
       gpio_ps: 25
       gpio_enc_a: 5
@@ -44,7 +32,19 @@ sparcbot_driver:
       pwm_chip: 0
       pwm_channel: 1
       pwm_frequency_hz: 20000
-      motor_sign: 1
+      motor_sign: -1
+      encoder_sign: -1
+
+    right_motor:
+      name: right
+      gpio_dir: 23
+      gpio_ps: 24
+      gpio_enc_a: 17
+      gpio_enc_b: 27
+      pwm_chip: 0
+      pwm_channel: 0
+      pwm_frequency_hz: 20000
+      motor_sign: -1
       encoder_sign: 1
 
 # -----------------------------------------------------------------------------
@@ -76,8 +76,8 @@ wheel_controller:
 
     left:
       kp: 8.0
-      ki: 7.0
-      kd: 0.01
+      ki: 0.0
+      kd: 0.0
       feedforward:
         forward_static: 0.0
         forward_velocity_gain: 0.0
@@ -90,9 +90,9 @@ wheel_controller:
         zero_velocity_threshold: 0.0005
 
     right:
-      kp: 5.9
-      ki: 7.0
-      kd: 0.01
+      kp: 6.0
+      ki: 0.0
+      kd: 0.0
       feedforward:
         forward_static: 0.0
         forward_velocity_gain: 0.0
